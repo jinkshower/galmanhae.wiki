@@ -11,8 +11,8 @@
 
 - WireMock : 실제 외부 API 호출은 제한량이 있어 테스트를 원하는 만큼 돌릴 수 없고 서비스에 영향을 줌. 객체로 직접 모킹할 경우 readtimeout, 다양한 예외 상황을 모킹하는게 힘들고 코드량이 많아짐. 이 문제점을 해결하기 위해 찾아본 결과 많은 레퍼런스를 가진 wiremock사용.
 
-> OpenFeign 클라이언트 호출을 스프링의 @PostConstruct + CompletableFuture로 진행했을 때, 데드락이 생기는 이슈가 발생함.
-~~> 해당 문제를 스레드 덤프와 reproduce 가능한 코드와 함께 오픈소스 이슈로 등록, 다른 사용자와 메인테이너들도 알 수 있게 함.~~
+~~OpenFeign 클라이언트 호출을 스프링의 @PostConstruct + CompletableFuture로 진행했을 때, 데드락이 생기는 이슈가 발생함.~~
+
 
 ### 개선 전 : CSV파일 + 한 쓰레드에서 호출
 
