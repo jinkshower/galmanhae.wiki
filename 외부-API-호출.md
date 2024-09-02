@@ -29,7 +29,7 @@
 - 장소 목록 zip파일을 다운로드하고 shp파일을 파싱, db 적재 과정을 자동화하는 코드 작성. 애플리케이션 시작시 실행되게 하여 매 배포마다 최신의 장소 목록과 sync를 맞출 수 있게 함.
 - CompletableFuture을 사용하여 외부 API 호출을 병렬 처리, 각 작업이 별도의 스레드 풀에서 CPU 코어를 최대로 활용하게 변경하여 90%의 성능 향상 (1,2분 -> 3,4초)
 
-> 현재 자동 할당된 ThreadPool에서 스레드 7~8개 (Mac M1 사용 중)가 사용됨. 하지만 여전히 API호출을 동기식으로 하고 있기에 I/O blocking을 이후 제출된 Future들이 대기하는 상황. API 호출 자체를 비동기로 할 방법 모색 중. 사용하고 있는 OpenFeign에서 @AsynceFeign을 제공하나 실험 중인 API라 사용하지 않고 JDK HttpClient로 변경 예정
+> 현재 newCachedThreadPool을 사용하고 있는데, 블락된 스레드때문에 100여개의 쓰레드가 생성되고 있는 상황. API 호출 자체를 비동기로 할 방법 모색 중. 사용하고 있는 OpenFeign에서 @AsynceFeign을 제공하나 실험 중인 API라 사용하지 않고 JDK HttpClient로 변경 예정
 
 - Circuit Breaker적용 : 외부 API에 장애가 있을 경우 빠른 피드백으로 서버의 쓰레드 회전율을 유지하기 위해 적용
 
