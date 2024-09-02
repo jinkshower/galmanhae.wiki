@@ -1,4 +1,4 @@
-### Place 장소 목록의 중요성
+### Place 장소 목록 최신화
 
 ![image](https://github.com/user-attachments/assets/1531fee8-951c-4018-adee-5c78114659ca)
 
