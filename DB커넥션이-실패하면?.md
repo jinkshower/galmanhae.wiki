@@ -16,14 +16,16 @@
 
 장소 목록을 읽고 장소에 대한 날씨, 혼잡도 데이터를 fetch하기에 장소 목록은 언제나 온전한 상태가 되어야 함.
 
-**1차 개선**
+- 1차 개선
+
 delete하는 로직을 삭제하고 장소 테이블에 version 컬럼을 추가, save 로직을 Spring @Transactional 사용. DB 트랜잭션의 범위를 batch insert하는 save 쿼리 하나로 잡고 가장 최신의 버전을 미리 쿼리하여 batch insert문에 +1한 version을 기록. 
 
-**1차 개선 문제점 **
+- 1차 개선 문제점
+
 DB 트랜잭션을 사용하기에 insert의 원자성을 지켰으나 시간이 지날수록 장소 테이블에 쓰지 않는 데이터가 계속 쌓일 수 있음.
 
+- 2차 개선
 
-**2차 개선 **
 Pk나 Unique key 중복시 insert가 아닌 update를 실행하는 MySQL Upsert문법(on duplicate key update)사용.
 
 장소의 코드를 Unique컬럼으로 삼고 서울시가 새로운 장소를 추가하거나 장소에 대한 변경사항이 있을 시에만 insert가 되게 하여 테이블이 필요 없이 비대해지는 것을 예방함.
